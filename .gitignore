@@ -1,0 +1,33 @@
+# Local agent instructions (excluded from public repo)
+AGENTS.md
+
+# Rust build artifacts
+/target/
+/desktop/target/
+
+# Android and Gradle artifacts
+/android/.gradle/
+/android/.kotlin/
+/android/local.properties
+/android/**/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Local tool, editor, and backup files
+.freebuff/
+.cloud-attachments/
+.filemanager
+.zcode/
+.codex-backups/
+*.pre-edit-*
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
