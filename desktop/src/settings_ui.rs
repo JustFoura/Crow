@@ -2381,7 +2381,11 @@ fn draw_about_section(
     ui.painter().text(
         Pos2::new(center_x, center_y + 18.0),
         Align2::CENTER_CENTER,
-        "Crow",
+        if cfg!(debug_assertions) {
+            "Crow (Dev)"
+        } else {
+            "Crow"
+        },
         FontId::proportional(20.0),
         palette.text,
     );

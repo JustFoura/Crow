@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Crow Browser</string>
+    <string name="app_name">Crow</string>
     <string name="preferences_name">crow-browser</string>
     <string name="search_address_hint">Search or enter a URL</string>
     <string name="search">Search</string>
@@ -74,7 +74,7 @@
     <string name="privacy_location_clues">Reduce location clues</string>
     <string name="privacy_location_clues_note">Standardize timezone and regional formatting. Location permissions stay blocked. Your IP address can still reveal location.</string>
     <string name="privacy_notify_harmful">Notify if a site is unsafe</string>
-    <string name="unsafe_site_title">Crow Browser: unsafe site</string>
+    <string name="unsafe_site_title">Crow: unsafe site</string>
     <string name="page_harmful_title">Site blocked</string>
     <string name="page_harmful_note">Safe Browsing identified a harmful site. Use Back to leave this page.</string>
     <string name="page_security_title">Secure connection blocked</string>

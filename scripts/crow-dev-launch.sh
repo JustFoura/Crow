@@ -10,7 +10,7 @@ log="${XDG_CACHE_HOME:-$HOME/.cache}/crow-browser-dev-build.log"
 mkdir -p "$(dirname "$log")"
 
 if ! cargo build >"$log" 2>&1; then
-  notify-send "Crow" "Dev build failed. See $log" 2>/dev/null || true
+  notify-send "Crow (Dev)" "Dev build failed. See $log" 2>/dev/null || true
   exit 1
 fi
 

@@ -10914,6 +10914,17 @@ impl eframe::App for CrowBrowser {
 
 /// Loads an embedded image, shrinks it to `size` with a high-quality filter and
 /// keeps mipmaps so detailed logos stay crisp at small draw sizes.
+fn load_window_icon() -> Option<egui::IconData> {
+    let image = image::load_from_memory(include_bytes!("../assets/crow-icon.png")).ok()?;
+    let rgba = image.to_rgba8();
+    let resized = image::imageops::resize(&rgba, 256, 256, image::imageops::FilterType::Lanczos3);
+    Some(egui::IconData {
+        rgba: resized.into_raw(),
+        width: 256,
+        height: 256,
+    })
+}
+
 fn load_icon_texture(
     ctx: &egui::Context,
     name: &str,
@@ -11909,19 +11920,32 @@ fn main() -> Result<()> {
         eprintln!("Agent API disabled (CROW_AGENT_API=0).");
     }
 
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_inner_size([1370.0, 880.0])
+        .with_min_inner_size([860.0, 600.0])
+        .with_decorations(false)
+        .with_transparent(true);
+    if let Some(icon) = load_window_icon() {
+        viewport = viewport.with_icon(icon);
+    }
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_inner_size([1370.0, 880.0])
-            .with_min_inner_size([860.0, 600.0])
-            .with_decorations(false)
-            .with_transparent(true),
+        viewport,
         // Swap without vsync so hidden Wayland windows never block compositor pings.
         vsync: false,
         ..Default::default()
     };
-    let window_title = if is_private { "Crow — Private" } else { "Crow" };
+    let app_name = if cfg!(debug_assertions) {
+        "Crow (Dev)"
+    } else {
+        "Crow"
+    };
+    let window_title = if is_private {
+        format!("{app_name} — Private")
+    } else {
+        app_name.to_owned()
+    };
     eframe::run_native(
-        window_title,
+        &window_title,
         options,
         Box::new(move |_cc| {
             Ok(Box::new(CrowBrowser::new(
