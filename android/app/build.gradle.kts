@@ -30,16 +30,26 @@ android {
 
     testOptions { unitTests.isIncludeAndroidResources = true }
 
+    signingConfigs {
+        val keystorePath = System.getenv("CROW_KEYSTORE_FILE")
+        if (!keystorePath.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("CROW_KEYSTORE_PASSWORD") ?: ""
+                keyAlias = System.getenv("CROW_KEY_ALIAS") ?: ""
+                keyPassword = System.getenv("CROW_KEY_PASSWORD") ?: ""
+            }
+        }
+    }
+
     buildTypes {
         debug {
-            // Dev builds install side by side with the stable app and can be
-            // uninstalled after each iteration without touching the main app.
+            // Dev builds install side by side with the release app.
             applicationIdSuffix = ".dev"
         }
         release {
-            // Same key as the installed debug app so the release APK upgrades
-            // the main app in place; swap to a dedicated keystore if that changes.
-            signingConfig = signingConfigs.getByName("debug")
+            // Leave release APKs unsigned unless a release keystore is supplied via env vars.
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 }

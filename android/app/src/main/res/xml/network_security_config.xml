@@ -7,6 +7,5 @@
     </base-config>
     <domain-config cleartext-traffic-permitted="true">
         <domain includeSubdomains="true">localhost</domain>
-        <domain includeSubdomains="true">example.org</domain>
     </domain-config>
 </network-security-config>

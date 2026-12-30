@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-<title>Crow Browser light emblem</title>
+<title>Crow light emblem</title>
 <defs>
 <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="300" y1="200" x2="740" y2="840">
 <stop offset="0" stop-color="#ffffff" stop-opacity="0.98"/>

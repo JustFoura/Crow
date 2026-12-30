@@ -122,7 +122,7 @@ async fn status(State(state): State<ApiState>) -> impl IntoResponse {
         .clone();
     let browser = active_page.snapshot.read().await.clone();
     Json(
-        json!({"browser":"Crow Browser","engine":"Chromium","browserState":browser,"agentApi":"loopback"}),
+        json!({"browser":"Crow","engine":"Chromium","browserState":browser,"agentApi":"loopback"}),
     )
 }
 
